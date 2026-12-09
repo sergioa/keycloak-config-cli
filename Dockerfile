@@ -1,6 +1,6 @@
 # Can be adjusted with docker build --build-arg RUNTIME_IMAGE=mirror.com/openjdk:21
-ARG BUILDER_IMAGE=eclipse-temurin:21-jdk
-ARG RUNTIME_IMAGE=eclipse-temurin:21-jre
+ARG BUILDER_IMAGE=eclipse-temurin:21-jdk@sha256:e96f80a2a47215f3bab2927bbdae032cbd0bee7a402a5efd0a6b55e8dc55771a
+ARG RUNTIME_IMAGE=eclipse-temurin:21-jre@sha256:deee19a121792ea973a52def16ed7c845f981a594df0d6a2720023b0d1ea256b
 
 FROM ${BUILDER_IMAGE} AS BUILDER
 
@@ -31,21 +31,45 @@ ENV JAVA_OPTS="" KEYCLOAK_SSL_VERIFY=true IMPORT_FILES_LOCATIONS=file:/config/*
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         \
-        libssl3t64=3.5.5-1ubuntu3.7 \
+        libc6=2.43-2ubuntu2.8 \
         \
-        openssl=3.5.5-1ubuntu3.7 \
+        libc-bin=2.43-2ubuntu2.8 \
         \
-        openssl-provider-legacy=3.5.5-1ubuntu3.7 \
+        libc-gconv-modules-extra=2.43-2ubuntu2.8 \
         \
-        libfreetype6=2.14.2+dfsg-1ubuntu0.2 \
+        locales=2.43-2ubuntu2.8 \
         \
-        libpng16-16t64=1.6.57-1ubuntu0.1 \
+        openssl=3.5.5-1ubuntu3.8 \
         \
-        apt=3.2.1ubuntu0.1 \
+        libssl3t64=3.5.5-1ubuntu3.8 \
         \
-        libapt-pkg7.0=3.2.1ubuntu0.1 \
+        openssl-provider-legacy=3.5.5-1ubuntu3.8 \
         \
-        libpcre2-8-0=10.46-1ubuntu0.1 \
+        util-linux=2.41.3-3ubuntu2.4 \
+        \
+        bsdutils=1:2.41.3-3ubuntu2.4 \
+        \
+        mount=2.41.3-3ubuntu2.4 \
+        \
+        libmount1=2.41.3-3ubuntu2.4 \
+        \
+        libblkid1=2.41.3-3ubuntu2.4 \
+        \
+        libuuid1=2.41.3-3ubuntu2.4 \
+        \
+        libsmartcols1=2.41.3-3ubuntu2.4 \
+        \
+        login=1:4.16.0-2+really2.41.3-3ubuntu2.4 \
+        \
+        perl-base=5.40.1-7ubuntu0.5 \
+        \
+        libexpat1=2.7.4-1ubuntu0.5 \
+        \
+        libzstd1=1.5.7+dfsg-3ubuntu0.1 \
+        \
+        passwd=1:4.17.4-2ubuntu3.1 \
+        \
+        login.defs=1:4.17.4-2ubuntu3.1 \
         \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /usr/bin/pebble
