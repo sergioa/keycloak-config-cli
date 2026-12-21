@@ -61,15 +61,33 @@ RUN apt-get update \
         \
         login=1:4.16.0-2+really2.41.3-3ubuntu2.4 \
         \
-        perl-base=5.40.1-7ubuntu0.5 \
+        perl-base=5.40.1-7ubuntu0.7 \
         \
         libexpat1=2.7.4-1ubuntu0.5 \
         \
         libzstd1=1.5.7+dfsg-3ubuntu0.1 \
         \
-        passwd=1:4.17.4-2ubuntu3.1 \
+        passwd=1:4.17.4-2ubuntu3.2 \
         \
-        login.defs=1:4.17.4-2ubuntu3.1 \
+        login.defs=1:4.17.4-2ubuntu3.2 \
+        \
+        curl=8.18.0-1ubuntu2.9 \
+        \
+        libcurl4t64=8.18.0-1ubuntu2.9 \
+        \
+        dpkg=1.23.7ubuntu1.1 \
+        \
+        gcc-16-base=16-20260322-1ubuntu1.1 \
+        \
+        libgcc-s1=16-20260322-1ubuntu1.1 \
+        \
+        libstdc++6=16-20260322-1ubuntu1.1 \
+        \
+        rust-coreutils=0.10.0-1ubuntu2~26.04.2 \
+        \
+        tar=1.35+dfsg-4ubuntu0.5 \
+        \
+        wget=1.25.0-2ubuntu4.5 \
         \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /usr/bin/pebble
